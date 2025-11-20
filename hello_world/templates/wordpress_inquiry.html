@@ -1,0 +1,100 @@
+{% load django_browser_reload %}
+{% load static %}
+
+<!doctype html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WordPress 問題諮詢">
+    <meta name="author" content="GitHub Codespaces">
+    <title>{{ title }} | GitHub Codespaces ♥️ Django</title>
+    
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    <style>
+        .wordpress-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .wordpress-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        .wordpress-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .wordpress-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .faq-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .faq-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid #00d8ff;
+        }
+        .faq-question {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #00d8ff;
+            margin-bottom: 10px;
+        }
+        .faq-answer {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #fff;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #00d8ff;
+            color: #282c34;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .back-link:hover {
+            background: #00c0e7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="App">
+        <div class="wordpress-container">
+            <div class="wordpress-header">
+                <h1>{{ title }}</h1>
+                <p>WordPress 常見問題與解答</p>
+            </div>
+
+            <div class="faq-section">
+                {% for faq in faqs %}
+                <div class="faq-item">
+                    <div class="faq-question">{{ faq.question }}</div>
+                    <div class="faq-answer">{{ faq.answer }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div style="text-align: center;">
+                <a href="/" class="back-link">返回首頁</a>
+            </div>
+        </div>
+    </div>
+    {% django_browser_reload_script %}
+</body>
+
+</html>
