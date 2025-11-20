@@ -1,0 +1,47 @@
+{% load django_browser_reload %}
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WordPress Q&A">
+    <meta name="author" content="GitHub Codespaces">
+    <meta name="generator" content="GitHub Codespaces">
+    <meta name="theme-color" content="#000000">
+    <title>{% block title %}{{ title }} | GitHub Codespaces ♥️ Django{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+
+<body>
+    <div class="App">
+        <header class="App-header">
+            <img src="{% static 'Octocat.png' %}" class="App-logo" alt="logo" />
+            <p>
+                WordPress Q&A
+            </p>
+            <p class="small">
+                Ask your WordPress-related questions here!
+            </p>
+            <div style="margin-top: 2rem; text-align: left; max-width: 600px;">
+                <h2 style="color: white;">Common WordPress Questions:</h2>
+                <ul style="color: white; line-height: 2;">
+                    <li>How do I install WordPress?</li>
+                    <li>How do I change my WordPress theme?</li>
+                    <li>How do I install plugins?</li>
+                    <li>How do I create a custom post type?</li>
+                    <li>How do I optimize WordPress performance?</li>
+                    <li>How do I secure my WordPress site?</li>
+                </ul>
+            </div>
+            <p class="small" style="margin-top: 2rem;">
+                <a href="/" style="color: #61dafb; text-decoration: none;">← Back to Home</a>
+            </p>
+        </header>
+    </div>
+</body>
+
+</html>
